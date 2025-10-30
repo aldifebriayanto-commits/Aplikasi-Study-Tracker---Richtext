@@ -1,16 +1,27 @@
 /// Route name constants untuk navigation
 ///
-/// CATATAN: Hanya routes untuk P4-5 (splash, task list)
-/// Routes untuk auth, detail, dll akan ditambahkan di pertemuan selanjutnya
+/// CATATAN: Routes ditambahkan progressively seiring tutorial
+/// - P4-5: splash, task list, task detail
+/// - P6: add task, edit task
+/// - P9: login, register
+/// - P13: dashboard, analytics
 class AppRoutes {
   AppRoutes._();
 
+  // ==================== P4-5 Routes ====================
   static const String splash = '/';
   static const String taskList = '/tasks';
+  static const String taskDetail = '/task-detail';
 
-  // Routes lain akan ditambahkan sesuai kebutuhan:
-  // - '/login' di Pertemuan 9 (Authentication)
-  // - '/task-detail' di Pertemuan 5 (Task Detail)
-  // - '/add-task' di Pertemuan 6 (Form)
-  // - dst...
+// TODO P6: Add form routes
+// static const String addTask = '/add-task';
+// static const String editTask = '/edit-task';
+
+// TODO P9: Add authentication routes
+// static const String login = '/login';
+// static const String register = '/register';
+
+// TODO P13: Add dashboard routes
+// static const String dashboard = '/dashboard';
+// static const String analytics = '/analytics';
 }

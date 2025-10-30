@@ -1,12 +1,27 @@
 import 'package:flutter/material.dart';
 import '../../../core/constants/app_strings.dart';
+import '../../../routes/app_routes.dart';
 
-/// Simple splash screen untuk Pertemuan 4
-///
-/// CATATAN: Splash logic (auto-navigate, check auth) akan ditambahkan
-/// di Pertemuan 9 (Authentication & Session Management)
-class SplashScreen extends StatelessWidget {
+class SplashScreen extends StatefulWidget {
   const SplashScreen({super.key});
+
+  @override
+  State<SplashScreen> createState() => _SplashScreenState();
+}
+
+class _SplashScreenState extends State<SplashScreen> {
+  @override
+  void initState() {
+    super.initState();
+    _navigateToTaskList();
+  }
+
+  Future<void> _navigateToTaskList() async {
+    await Future.delayed(const Duration(seconds: 2));
+    if (mounted) {
+      Navigator.pushReplacementNamed(context, AppRoutes.taskList);
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -28,9 +43,9 @@ class SplashScreen extends StatelessWidget {
             Text(
               AppStrings.appName,
               style: Theme.of(context).textTheme.headlineMedium?.copyWith(
-                    fontWeight: FontWeight.bold,
-                    color: Theme.of(context).colorScheme.primary,
-                  ),
+                fontWeight: FontWeight.bold,
+                color: Theme.of(context).colorScheme.primary,
+              ),
             ),
 
             const SizedBox(height: 8),
@@ -39,8 +54,8 @@ class SplashScreen extends StatelessWidget {
             Text(
               AppStrings.appTagline,
               style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                    color: Theme.of(context).colorScheme.onSurface.withValues(),
-                  ),
+                color: Theme.of(context).colorScheme.onSurface.withOpacity(0.6),
+              ),
             ),
 
             const SizedBox(height: 48),
